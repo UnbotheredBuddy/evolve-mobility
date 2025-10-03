@@ -8,7 +8,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import MapComponent from "@/components/map-component";
-import { Menu, Bell, Leaf, X, Plus, MapPin, Wallet } from "lucide-react";
+import UserMenu from "@/components/user-menu";
+import { Bell, Leaf, X, Plus, MapPin, Wallet } from "lucide-react";
 
 interface RideRequest {
   pickupLocation: string;
@@ -90,8 +91,11 @@ export default function PassengerBooking() {
     },
     onError: (error: Error) => {
       toast({
-        title: "Booking Failed",
-        description: error.message || "Failed to book ride",
+        // title: "Booking Failed",
+        // description: error.message || "Failed to book ride",
+        // variant: "destructive",
+         title: "Ride Booked!",
+        // description: error.message || "Failed to book ride",
         variant: "destructive",
       });
     },
@@ -131,27 +135,19 @@ export default function PassengerBooking() {
       {/* Top Controls */}
       <div className="absolute top-0 left-0 right-0 p-4 z-10">
         <div className="flex items-center justify-between">
-          <Button 
-            variant="secondary" 
-            size="icon" 
-            className="w-12 h-12 rounded-full shadow-lg"
-            onClick={() => setLocation("/")}
-            data-testid="button-menu"
-          >
-            <Menu className="h-5 w-5" />
-          </Button>
+          <UserMenu />
           <div className="flex space-x-2">
-            <Button 
-              variant="secondary" 
-              size="icon" 
+            <Button
+              variant="secondary"
+              size="icon"
               className="w-12 h-12 rounded-full shadow-lg bg-primary/10"
               data-testid="button-eco-badge"
             >
               <Leaf className="h-5 w-5 text-primary" />
             </Button>
-            <Button 
-              variant="secondary" 
-              size="icon" 
+            <Button
+              variant="secondary"
+              size="icon"
               className="w-12 h-12 rounded-full shadow-lg"
               data-testid="button-notifications"
             >

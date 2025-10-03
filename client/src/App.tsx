@@ -8,6 +8,8 @@ import { useAuth } from "@/hooks/useAuth";
 
 // Pages
 import Onboarding from "@/pages/onboarding";
+import Login from "@/pages/login";
+import Register from "@/pages/register";
 import KYCForm from "@/pages/kyc-form";
 import PassengerBooking from "@/pages/passenger/booking";
 import PassengerTracking from "@/pages/passenger/tracking";
@@ -22,8 +24,23 @@ import NotFound from "@/pages/not-found";
 function Router() {
   const { user, isAuthenticated, isLoading } = useAuth();
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary to-secondary">
+        <div className="text-center text-white">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-white mx-auto mb-4"></div>
+          <p>Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <Switch>
+      {/* Public routes */}
+      <Route path="/login" component={Login} />
+      <Route path="/register" component={Register} />
+
       {!isAuthenticated ? (
         <Route path="/" component={Onboarding} />
       ) : (
@@ -32,7 +49,7 @@ function Router() {
           {user?.kycStatus === 'pending' && (
             <Route path="/" component={KYCForm} />
           )}
-          
+
           {/* Role-based routing */}
           {user?.role === 'passenger' && user?.kycStatus === 'approved' && (
             <>
@@ -41,7 +58,7 @@ function Router() {
               <Route path="/trip-complete/:rideId" component={TripComplete} />
             </>
           )}
-          
+
           {user?.role === 'driver' && user?.kycStatus === 'approved' && (
             <>
               <Route path="/" component={DriverDashboard} />
@@ -50,21 +67,21 @@ function Router() {
               <Route path="/lease" component={LeaseManagement} />
             </>
           )}
-          
+
           {user?.role === 'admin' && (
             <>
               <Route path="/" component={AdminDashboard} />
               <Route path="/admin" component={AdminDashboard} />
             </>
           )}
-          
+
           {/* Fallback for approved users without proper role */}
           {user?.kycStatus === 'approved' && !user?.role && (
             <Route path="/" component={Onboarding} />
           )}
         </>
       )}
-      
+
       {/* 404 fallback */}
       <Route component={NotFound} />
     </Switch>

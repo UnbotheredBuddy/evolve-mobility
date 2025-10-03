@@ -10,7 +10,8 @@ import { useWebSocket } from "@/hooks/use-websocket";
 import { useToast } from "@/hooks/use-toast";
 import DriverNavigation from "@/components/driver-navigation";
 import RideRequestCard from "@/components/ride-request-card";
-import { Menu, Bell, Battery, TrendingUp, FileText, Star } from "lucide-react";
+import UserMenu from "@/components/user-menu";
+import { Bell, Battery, TrendingUp, FileText, Star } from "lucide-react";
 
 interface DashboardStats {
   todayTrips: number;
@@ -117,27 +118,19 @@ export default function DriverDashboard() {
         {/* Header */}
         <div className="bg-gradient-to-r from-primary to-secondary p-6 text-white">
           <div className="flex items-center justify-between mb-4">
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              className="w-10 h-10 bg-white/20 rounded-full text-white hover:bg-white/30"
-              onClick={() => setLocation("/")}
-              data-testid="button-menu"
-            >
-              <Menu className="h-5 w-5" />
-            </Button>
+            <UserMenu />
             <div className="flex items-center space-x-3">
-              <Button 
-                variant="ghost" 
-                size="icon" 
+              <Button
+                variant="ghost"
+                size="icon"
                 className="w-10 h-10 bg-white/20 rounded-full text-white hover:bg-white/30"
                 data-testid="button-notifications"
               >
                 <Bell className="h-5 w-5" />
               </Button>
-              <img 
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" 
-                alt="Driver profile" 
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+                alt="Driver profile"
                 className="w-10 h-10 rounded-full border-2 border-white"
                 data-testid="img-driver-avatar"
               />
